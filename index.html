@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mama ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#fff4f6,#ffe1e9,#fffafa);
+  color: #9b526b;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-size: clamp(38px,9vw,65px);
+  color: #d65d85;
+  margin: 15px 0;
+}
+
+h2 {
+  color: #d65d85;
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.flower {
+  font-size: 55px;
+  animation: sway 3s infinite ease-in-out;
+}
+
+@keyframes sway {
+  0%,100% {transform:rotate(-8deg)}
+  50% {transform:rotate(8deg)}
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 27px;
+  background: #e77b9d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 12px;
+  box-shadow: 0 5px 15px #d65d8544;
+}
+
+.card {
+  background: #ffffffcf;
+  border: 2px solid #ffd0df;
+  border-radius: 25px;
+  padding: 28px 22px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 10px 35px #d65d8520;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.cake {
+  font-size: 85px;
+  margin: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-12px)}
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp 7s linear forwards;
+  z-index: 5;
+}
+
+@keyframes floatUp {
+  to {
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+#letter {
+  white-space: pre-line;
+  text-align: left;
+  font-size: 17px;
+  line-height: 2;
+}
+
+.small {
+  font-size: 14px;
+  margin-top: 22px;
+  color: #b8788c;
+}
+
+footer {
+  padding: 25px;
+  color: #b8788c;
+}
+</style>
+</head>
+
+<body>
+
+<section id="home">
+  <div class="flower">🌸🌷🌸</div>
+
+  <p>A special day for someone very special...</p>
+
+  <h1>Happy Birthday<br>Mama! ❤️</h1>
+
+  <p>
+    A little surprise made with lots of love,
+    just for you.
+  </p>
+
+  <div class="cake">🎂</div>
+
+  <button onclick="startSurprise()">
+    Open Your Surprise 💗
+  </button>
+
+  <button onclick="toggleMusic()" id="musicButton">
+    🎵 Play Birthday Music
+  </button>
+
+  <p class="small">Made with love, just for you 🌸</p>
+</section>
+
+<section id="surprise" class="hidden">
+  <div class="flower">💐</div>
+
+  <div class="card">
+    <h2>To the best Mama ever! 💗</h2>
+
+    <p>
+      Today is all about YOU!
+
+      I wish I could be there beside you
+      to celebrate, give you a big birthday
+      hug and make this day even more special.
+
+      Even though we're miles apart,
+      you're always close to my heart.
+    </p>
+
+    <div style="font-size:45px;margin:20px">
+      💕🌷💕
+    </div>
+
+    <button onclick="showLetter()">
+      Read Your Special Letter 💌
+    </button>
+  </div>
+</section>
+
+<section id="letterSection" class="hidden">
+  <div class="flower">🌹</div>
+
+  <div class="card">
+    <h2>A Letter From Your Child 💌</h2>
+
+    <p id="letter"></p>
+
+    <br>
+
+    <p style="text-align:center">
+      I LOVE YOU, MAMA! ❤️
+    </p>
+
+    <div style="font-size:40px;margin-top:20px">
+      🥹💗🌸
+    </div>
+
+    <button onclick="showFinal()">
+      One Last Surprise ✨
+    </button>
+  </div>
+</section>
+
+<section id="final" class="hidden">
+  <div class="flower">🌸🌸🌸</div>
+
+  <h1>You're the Best!</h1>
+
+  <div class="card">
+    <p>
+      No distance can change how much
+      I love you.
+
+      Thank you for everything you've
+      done for me.
+
+      I hope your life is always filled
+      with happiness, love and blessings.
+
+      Happy Birthday once again, Mama! ❤️
+    </p>
+
+    <div style="font-size:55px;margin:25px">
+      🎂💐💗
+    </div>
+
+    <h2>Forever your child ❤️</h2>
+  </div>
+</section>
+
+<footer>
+  Made with endless love ❤️
+</footer>
+
+<script>
+let audioContext;
+let musicTimer;
+let playing = false;
+let noteIndex = 0;
+
+const melody = [
+  523,659,784,659,
+  587,698,880,698,
+  659,784,988,784,
+  523,659,784,1047
+];
+
+function playNote() {
+  if (!playing) return;
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "sine";
+  osc.frequency.value =
+    melody[noteIndex % melody.length];
+
+  gain.gain.setValueAtTime(
+    0.0001,audioContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.12,audioContext.currentTime+0.04
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,audioContext.currentTime+0.35
+  );
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start();
+  osc.stop(audioContext.currentTime+0.4);
+
+  noteIndex++;
+}
+
+function toggleMusic() {
+  if (!audioContext) {
+    audioContext = new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  playing = !playing;
+
+  if (playing) {
+    playNote();
+    musicTimer = setInterval(playNote,400);
+
+    document.getElementById("musicButton")
+      .innerText = "🔇 Turn Music Off";
+  } else {
+    clearInterval(musicTimer);
+
+    document.getElementById("musicButton")
+      .innerText = "🎵 Play Birthday Music";
+  }
+}
+
+function showSection(id) {
+  document.querySelectorAll("section")
+    .forEach(section => {
+      section.classList.add("hidden");
+    });
+
+  document.getElementById(id)
+    .classList.remove("hidden");
+
+  window.scrollTo(0,0);
+}
+
+function startSurprise() {
+  showSection("surprise");
+  createHearts();
+}
+
+function showLetter() {
+  showSection("letterSection");
+
+  const message = `Dear Mama,
+
+Happy Birthday! ❤️
+
+I just want you to know how grateful I am to have you in my life.
+
+Thank you for your love, your care, your sacrifices and for always being there for me.
+
+I may not say it every day, but I appreciate everything you do.
+
+I miss you so much, and I wish I could celebrate this special day with you.
+
+I pray that God blesses you with endless happiness, good health and beautiful moments.
+
+You deserve all the love in this world.
+
+I LOVE YOU, MAMA! ❤️`;
+
+  document.getElementById("letter").innerText = message;
+
+  createHearts();
+}
+
+function showFinal() {
+  showSection("final");
+  createHearts();
+}
+
+function createHearts() {
+  const symbols = ["💗","💕","🌸","🌷","💖"];
+
+  for (let i=0;i<22;i++) {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerText =
+      symbols[Math.floor(Math.random()*symbols.length)];
+
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize =
+      (16+Math.random()*20)+"px";
+
+    heart.style.animationDuration =
+      (4+Math.random()*5)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),9000);
+  }
+}
+
+setInterval(() => {
+  if (!document.hidden) createHearts();
+},5000);
+
+</script>
+
+</body>
+</html>
